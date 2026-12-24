@@ -424,13 +424,13 @@ Run the same two commands to ship later data or code changes. `deploy/ship-app.s
 ### Cloudflare DNS setup
 
 - Follow previous advice on Cloudflare setup.
-- Create a CNAME called "momo-screener" such that `momo-screener.rakesh-arun.xyz` is the website URL.
+- Create a CNAME called "momo-screener" such that `momo-screener.rakesharun.space` is the website URL.
 
 ### Nginx configuration
 
 Create a new Proxy Host with these details:
 
-- Domain Names: momo-screener.rakesh-arun.xyz
+- Domain Names: momo-screener.rakesharun.space
 - Scheme: http
 - Forward Hostname / IP: "momo-screener" (Virtual Docker network IP name)
 - Forward Port: "3000"
