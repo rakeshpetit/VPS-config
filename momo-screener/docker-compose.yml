@@ -1,0 +1,19 @@
+services:
+  momo-screener:
+    container_name: momo-screener
+    # Built on the Mac and sent over SSH by nse-analysis/deploy/ship-app.sh.
+    image: momo-screener:current
+    pull_policy: never
+    restart: unless-stopped
+    environment:
+      - DATABASE_URL=postgres://momo_screener_web:${MOMO_SCREENER_DB_PASSWORD}@postgres:5432/momo_screener
+    mem_limit: 1g
+    ports:
+      - "127.0.0.1:3007:3000"
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    name: nginx_proxy
+    external: true

@@ -402,3 +402,40 @@ sudo systemctl disable --now pi-sandbox-firewall && sudo rm /etc/systemd/system/
 ```
 
 Also delete the `pi-agent` machine in the Tailscale admin console, restore the previous policy, and revoke the tokens.
+
+## Momo Screener
+
+The NSE stock screener from the `nse-analysis` repo, as the `momo-screener` container in `combined/`. It uses its own `momo_screener` database in the shared Postgres, through the `momo_screener_web` user, which can only read it. The app has no login yet.
+
+The `postgres` service has more shared memory than the default for this database: with Docker's 64 MB, parallel queries fail. A backtest takes about 15 seconds on this VPS.
+
+### First-time setup
+
+Add `MOMO_SCREENER_DB_PASSWORD` (letters and digits only) to `/root/nginx/.env` and add the service to `/root/nginx/docker-compose.yml`. Then, from `nse-analysis` on the Mac:
+
+```shell
+export VPS_HOST=root@OUR_IP_ADDRESS
+deploy/publish-data.sh   # creates the database and its user
+deploy/ship-app.sh       # builds, sends and starts the app
+```
+
+Run the same two commands to ship later data or code changes. `deploy/ship-app.sh "" rollback` returns to the previous image.
+
+### Cloudflare DNS setup
+
+- Follow previous advice on Cloudflare setup.
+- Create a CNAME called "momo-screener" such that `momo-screener.rakesh-arun.xyz` is the website URL.
+
+### Nginx configuration
+
+Create a new Proxy Host with these details:
+
+- Domain Names: momo-screener.rakesh-arun.xyz
+- Scheme: http
+- Forward Hostname / IP: "momo-screener" (Virtual Docker network IP name)
+- Forward Port: "3000"
+- "Block Common Exploits" checked.
+
+### Backups
+
+The `nginx_db_storage` volume also holds this database, several GB that `deploy/publish-data.sh` can recreate, so volume backups are that much larger.
