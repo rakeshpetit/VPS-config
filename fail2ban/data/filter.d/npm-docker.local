@@ -2,5 +2,4 @@
 
 [Definition]
 
-failregex = ^<HOST>.+" (4\d\d|3\d\d) (\d\d\d|\d) .+$
-            ^.+ 4\d\d \d\d\d - .+ \[Client <HOST>\] \[Length .+\] ".+" .+$
+failregex = ^(?:\[\])?\s*\S+ \S+ 4\d\d - \S+ \S+ \S+ "[^"]*" \[Client <HOST>\]
