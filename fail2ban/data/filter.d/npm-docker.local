@@ -3,3 +3,4 @@
 [Definition]
 
 failregex = ^(?:\[\])?\s*\S+ \S+ 4\d\d - \S+ \S+ \S+ "[^"]*" \[Client <HOST>\]
+            ^(?:\[\])?\s*4\d\d - \S+ \S+ \S+ "[^"]*" \[Client <HOST>\]
